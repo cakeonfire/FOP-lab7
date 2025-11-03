@@ -1,0 +1,6 @@
+# project
+*.exe
+out
+
+# IDE
+.vscode
