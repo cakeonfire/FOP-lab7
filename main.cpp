@@ -175,13 +175,113 @@ namespace task_6 {
 }
 
 
+namespace task_7 {
+    int pow_rec(int b, int e);
+
+    int pow_rec(int b, int e) {
+        if (e == 0) return 1;
+        if (e == 1) return b;
+        return b * pow_rec(b, e-1);
+    }
+
+    void main_t7(void) {
+        int b, e;
+        cout << "Enter base: ";
+        cin >> b;
+        cout << "Enter exponent: ";
+        cin >> e;
+
+        cout << "power: " << pow_rec(b, e) << endl;
+    }
+}
+
+
+namespace task_8 {
+    int factor_rec(int n);
+
+    int factor_rec(int n) {
+        if (n == 0) return 1;
+        return n * factor_rec(n-1);
+    }
+
+    void main_t8(void) {
+        int n;
+        cout << "Enter n: ";
+        cin >> n;
+
+        cout << "factor: " << factor_rec(n) << endl;
+    }
+}
+
+
+namespace task_9 {
+    int natural_sum_rec(int n);
+
+    int natural_sum_rec(int n) {
+        if (n == 0 || n == 1) return n;
+        return n + natural_sum_rec(n-1);
+    }
+
+    void main_t9(void) {
+        int n;
+        cout << "Enter n: ";
+        cin >> n;
+
+        cout << "sum: " << natural_sum_rec(n) << endl;
+
+    }
+}
+
+
+namespace task_10 {
+    int gcd_iter(int a, int b);
+    int gcd_rec(int a, int b);
+
+    int gcd_iter(int a, int b) {
+        while (a * b != 0) {
+            if (a < b) {
+                b = b % a;
+            } else {
+                a = a % b;
+            }
+        }
+        return a + b;
+    }
+
+    int gcd_rec(int a, int b) {
+        if (a == b) return a;
+        return (a < b) ? gcd_rec(a, b - a) : gcd_rec(a - b, b);
+    }
+
+    void main_t10(void) {
+        int a, b;
+        cout << "Enter a: ";
+        cin >> a;
+        cout << "Enter b: ";
+        cin >> b;
+
+        cout << "gcd iter: " << gcd_iter(a, b) << endl;
+        cout << "gcd rec: " << gcd_rec(a, b) << endl;
+    }
+}
+
+
+namespace task_11 {
+    // idk how one can change palindrome validation into lcm computing alg
+}
+
+
 int main(void) {
     //task_1::main_t1();
     //task_2::main_t2();
     //task_3::main_t3();
     //task_4::main_t4();
     //task_5::main_t5();
-    task_6::main_t6();
+    //task_6::main_t6();
+    //task_7::main_t7();
+    //task_8::main_t8();
+    //task_9::main_t9();
+    task_10::main_t10();
 
     return 0;
 }
