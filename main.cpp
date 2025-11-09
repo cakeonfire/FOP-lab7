@@ -1,12 +1,16 @@
 #include <iostream>
+#include <iomanip>
 #include <string>
+#include <cmath>
+#include <time.h>
+#include <stdlib.h>
 
 using namespace std;
 
 
 namespace task_1 {
-    void print_tree_rec(int orig_n, int n) {
-        if (n > 0) print_tree_rec(orig_n, n-1);
+    void print_tree_rec_inner(int orig_n, int n) {
+        if (n > 0) print_tree_rec_inner(orig_n, n-1);
 
         int spaces = orig_n - n;
         int asterisks = 2 * n + 1;
@@ -15,15 +19,15 @@ namespace task_1 {
         cout << "\n";
     }
 
-    void print_tree(int n) {
-        print_tree_rec(n-1, n-1);
+    void print_tree_rec(int n) {
+        print_tree_rec_inner(n-1, n-1);
     }
 
     void main_t1(void) {
         int n;
         cout << "Enter n: ";
         cin >> n;
-        print_tree(n);
+        print_tree_rec(n);
     }
 }
 
@@ -267,7 +271,97 @@ namespace task_10 {
 
 
 namespace task_11 {
-    // idk how one can change palindrome validation into lcm computing alg
+    // using code from task 10 instead of 4, how am I supposed to use palindrome detection for lcm calculation???
+    int lcm_iter(int a, int b);
+    int lcm_rec(int a, int b);
+
+    int lcm_iter(int a, int b) {
+        return abs(a * b) / task_10::gcd_iter(a, b);
+    }
+
+    int lcm_rec(int a, int b) {
+        return abs(a * b) / task_10::gcd_rec(a, b);
+    }
+
+    void main_t11(void) {
+        int a, b;
+        cout << "Enter a: ";
+        cin >> a;
+        cout << "Enter b: ";
+        cin >> b;
+
+        cout << "lcm iter: " << lcm_iter(a, b) << endl;
+        cout << "lcm rec: " << lcm_rec(a, b) << endl;
+    }
+}
+
+
+namespace task_12 {
+    void benchmark_t1(void);
+    void benchmark_t2(void);
+    void benchmark_t3(void);
+
+    void benchmark_t1(void) {
+        double time_diff;
+        clock_t start, end;
+        int n = 100;
+
+        start = clock();
+        task_1::print_tree_rec(n);
+        end = clock();
+        time_diff = static_cast<double>(end - start) / CLOCKS_PER_SEC;
+
+        cout << "Task 1:\n";
+        cout << "(rec) time: " << time_diff << "s\n";
+        cout << endl;
+    }
+
+    void benchmark_t2(void) {
+        double time_diff_iter, time_diff_rec;
+        clock_t start_iter, end_iter, start_rec, end_rec;
+        int n = 99999999;
+
+        start_iter = clock();
+        task_2::sum_digits_iter(n);
+        end_iter = clock();
+        time_diff_iter = static_cast<double>(end_iter - start_iter) / CLOCKS_PER_SEC;
+
+        start_rec = clock();
+        task_2::sum_digits_rec(n);
+        end_rec = clock();
+        time_diff_rec = static_cast<double>(end_rec - start_rec) / CLOCKS_PER_SEC;
+
+        cout << "Task 2:\n";
+        cout << "iter time: " << time_diff_iter << "s\n";
+        cout << "rec time: " << time_diff_iter << "s\n";
+        cout << endl;
+    }
+
+    void benchmark_t3(void) {
+        double time_diff;
+        clock_t start, end;
+        string s = "";
+        
+        for (int i=0; i<2000; i++) {
+            s += 'a' + (i % 26);
+        }
+        cout << s << "\n";
+
+        start = clock();
+        cout << task_3::rev_str_rec(s) << "\n";
+        end = clock();
+        time_diff = static_cast<double>(end - start) / CLOCKS_PER_SEC;
+
+        cout << "Task 3:\n";
+        cout << "(rec) time: " << time_diff << "s\n";
+        cout << endl;
+    }
+
+    void main_t12(void) {
+        benchmark_t1();
+        benchmark_t2();
+        benchmark_t3();
+    }
 }
 
 
@@ -281,7 +375,9 @@ int main(void) {
     //task_7::main_t7();
     //task_8::main_t8();
     //task_9::main_t9();
-    task_10::main_t10();
+    //task_10::main_t10();
+    //task_11::main_t11();
+    task_12::main_t12();
 
     return 0;
 }
